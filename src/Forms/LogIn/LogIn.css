@@ -1,0 +1,199 @@
+/* tighten/relax specific blocks */
+.login-panel .brand-stack {
+  gap: clamp(8px, 1.5vmin, 14px);
+  margin-bottom: clamp(6px, 1.2vmin, 10px);
+}
+
+.login-panel .title {
+    line-height: 1.3;
+  margin: 0 0 clamp(10px, 1.8vmin, 18px);
+}
+
+.login-panel .login-form {
+  display: grid;
+  gap: clamp(14px, 2.6vmin, 22px);
+  max-width: 30%;
+  margin: 0 auto;
+  text-align: start;
+  direction: ltr;
+}
+
+/* fields */
+.login-panel .field { display: grid; gap: 8px; }
+.login-panel .label { color: var(--muted); font-weight: 700; letter-spacing: .2px;   font-size: 1.2em;}
+.login-panel .input-wrap { position: relative; }
+
+.login-panel .input {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: #0f1626;
+  color: var(--text);
+  padding: 14px 16px;
+  outline: none;
+  font-size: 1.2em;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.login-panel .input:focus {
+  border-color: transparent;
+  box-shadow: 0 0 0 2px #000 inset, 0 0 0 2px rgba(96,165,250,.55);
+  background: #0e1524;
+}
+
+/* show/hide password button */
+.login-panel .show {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 8px;
+  height: calc(100% - 16px);
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* helpers / bottom spacing */
+.login-panel .row-help {
+  margin-top: 2%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.login-panel .remember { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+.login-panel .link { color: var(--accent1); text-decoration: none; }
+.login-panel .link:hover { text-decoration: underline; }
+
+.login-panel .error {
+  color: #fca5a5;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.login-panel .cta {
+  gap: clamp(10px, 2vmin, 16px);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Bigger buttons — no px, text size unchanged */
+.login-panel .btn {
+  font-size: 1.4em;            
+  line-height: 1;
+  padding-block: clamp(1rem, 3vmin, 1.6rem);
+  padding-inline: clamp(1.4rem, 5vmin, 2.2rem);
+  min-height: clamp(3.2rem, 7.5vmin, 3.8rem);
+  min-width: clamp(7rem, 18vmin, 9rem);
+  border-radius: 1rem;
+}
+
+/* מובייל צר — בלי לכפות רוחב מינימלי גדול */
+@media (max-width: 33rem) {
+  .login-panel .btn { min-width: 0; width: 100%; }
+}
+
+/* Fancy "Remember me" toggle — no HTML changes */
+.login-panel .remember{
+  --h: 1.6rem;                  /* גובה המתג */
+  --w: 3.2rem;                  /* רוחב המתג */
+  --pad: .6rem;
+  --off-bg: rgba(255,255,255,.08);
+  --off-stroke: rgba(255,255,255,.18);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  cursor: pointer;
+  user-select: none;
+  color: var(--muted);
+  padding-inline-start: calc(var(--w) + var(--pad));
+}
+
+/* מסתירים את הצ'קבוקס המקורי אבל משאירים פוקוס ונגישות */
+.login-panel .remember > input{
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--w);
+  height: var(--h);
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* מסילה */
+.login-panel .remember::before{
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--w);
+  height: var(--h);
+  border-radius: var(--h);
+  background: var(--off-bg);
+  border: 1px solid var(--off-stroke);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.25);
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+/* ידית */
+.login-panel .remember::after{
+  content: "";
+  position: absolute;
+  inset-inline-start: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: calc(var(--h) - 6px);
+  height: calc(var(--h) - 6px);
+  border-radius: 50%;
+  background: linear-gradient(180deg,#fff,#dfe6ef);
+  box-shadow: 0 2px 8px rgba(0,0,0,.35);
+  transition: transform .9s ease, box-shadow .2s ease;
+}
+
+/* מצב מופעל */
+.login-panel .remember:has(input:checked){
+  color: var(--text);
+}
+.login-panel .remember:has(input:checked)::before{
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  border-color: transparent;
+  box-shadow: 0 0 0 2px rgba(0,0,0,.3) inset;
+}
+.login-panel .remember:has(input:checked)::after{
+  transform: translate(calc(var(--h) - 1.39rem + var(--w) - var(--h)), -50%);
+  box-shadow: 0 3px 10px rgba(0,0,0,.45);
+}
+
+/* Hover/active/focus */
+.login-panel .remember:hover::before{
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 6px 18px rgba(0,0,0,.25);
+}
+.login-panel .remember:active::after{
+  transform: translate(4px, -50%) scale(.96);
+}
+.login-panel .remember:has(input:checked):active::after{
+  transform: translate(calc(var(--w) - var(--h) + 2px), -50%) scale(.96);
+}
+.login-panel .remember:has(input:focus-visible)::before{
+  outline: none;
+  box-shadow:
+    0 0 0 2px #000 inset,
+    0 0 0 2px rgba(96,165,250,.55),
+    inset 0 0 0 1px rgba(0,0,0,.25);
+}
+
+/* העדפת הפחתת תנועה */
+@media (prefers-reduced-motion: reduce){
+  .login-panel .remember::after,
+  .login-panel .remember::before{ transition: none; }
+}
+

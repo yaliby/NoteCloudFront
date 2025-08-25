@@ -1,0 +1,243 @@
+/* ===== סקייל ריווח גלובלי + טיפוגרפיה ===== */
+:root{
+  /* מתעדכן ב-JS */
+  --vh: 100vh;
+  --mx: .5; --my: .5; --tiltX: 0; --tiltY: 0;
+
+  /* צבעים */
+  --bg0:#070b12; --bg1:#0b1220; --bg2:#0f172a;
+  --text:#e8ecf2; --muted:#9fb0c6; --stroke:#223149;
+  --accent1:#60a5fa; --accent2:#a78bfa;
+
+  /* ריווח נוזלי */
+  --space-1: clamp(8px, 1.2vmin, 12px);
+  --space-2: clamp(12px, 1.8vmin, 16px);
+  --space-3: clamp(16px, 2.4vmin, 24px);
+  --space-4: clamp(24px, 3.6vmin, 36px);
+  --space-5: clamp(32px, 5vmin, 56px);
+  --space-6: clamp(44px, 7vmin, 80px);
+
+  /* רוחב קונטיינר */
+  --container-w: min(65vw, 100%);
+}
+
+*{ box-sizing:border-box }
+html, body, #root{ height:100% }
+body{
+  margin:0; color:var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial;
+  background: var(--bg0);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== מעטפת מסך מלא ===== */
+.hero{
+  position:relative; width:100vw; height: calc(var(--vh));
+  isolation:isolate;
+}
+
+/* ===== שכבות רקע דינמיות ===== */
+.bg{ position:absolute; inset:-8% -8%; pointer-events:none; z-index:0 }
+/* ===== שכבות רקע דינמיות ===== */
+.layer.gradient{
+  background:
+    radial-gradient(60vmax 40vmax at calc(var(--mx)*100%) calc(var(--my)*100%), #71c7ff2b 0%, transparent 60%),
+    radial-gradient(40vmax 40vmax at 14% 16%, #b49cfd22 0%, transparent 65%),
+    radial-gradient(48vmax 48vmax at 90% 85%, #60a5fa1f 0%, transparent 65%),
+    linear-gradient(180deg, var(--bg1), var(--bg0));
+  filter: saturate(120%);
+  animation: gradientShift 10s ease-in-out infinite alternate;
+}
+
+.layer.blobs{
+  background:
+    radial-gradient(28vmax 28vmax at 10% 90%, #7dd3fc55 0%, transparent 60%),
+    radial-gradient(26vmax 26vmax at 92% 0%, #c4b5fd55 0%, transparent 60%);
+  filter: blur(70px) saturate(130%);
+  opacity:.45;
+  animation: blobsMove 30s ease-in-out infinite alternate;
+}
+
+/* ===== אנימציות ===== */
+@keyframes gradientShift {
+  0%   { filter: hue-rotate(0deg) saturate(120%); }
+  50%  { filter: hue-rotate(60deg) saturate(140%); }
+  100% { filter: hue-rotate(120deg) saturate(120%); }
+}
+
+@keyframes blobsMove {
+  0%   { transform: translate(0px, 0px) scale(1); }
+  50%  { transform: translate(40px, -30px) scale(1.1); }
+  100% { transform: translate(-40px, 30px) scale(0.9); }
+}
+
+.layer.grain{
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2"/></filter><rect width="100%" height="100%" filter="url(%23n)" opacity=".05"/></svg>');
+  background-size: 160px 160px; opacity:.8;
+}
+
+/* ===== קונטיינר וריווח קבוע ===== */
+.container{ width: var(--container-w); margin-inline:auto; padding-inline: var(--space-2) }
+.center{ display:flex; align-items:center; justify-content:center }
+.row-between{ display:flex; align-items:center; justify-content:space-between }
+
+/* ===== טופ-בר ===== */
+.topbar{
+  position:absolute; height: 9%; display:flex; align-items:center; z-index:2;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  background: linear-gradient(180deg, rgba(12,18,32,.55), rgba(12,18,32,0));
+  backdrop-filter: blur(6px);
+}
+.brand-row{ display:flex; align-items:center; gap: var(--space-2) }
+.brand-name{ font-weight:800; letter-spacing:.3px; font-size: clamp(28px, 3.6vw, 36px) }
+.logo-sm {
+  display: block;
+  border-radius: 8px;
+  width: clamp(64px, 8vw, 112px);   /* פי 2 ויותר מה-28px המקורי */
+  height: clamp(64px, 8vw, 112px);
+}
+
+/* ===== אזור הבמה ===== */
+.stage{
+  position:absolute; inset:0; display:flex; align-items:center; z-index:2;
+  padding-block: var(--space-6);
+}
+
+/* כרטיס מרכזי עם פרלקסה עדינה */
+.panel{
+  min-height: clamp(480px, 65vh, 900px);
+  width: 100%;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgba(16,24,43,.66), rgba(13,19,34,.54));
+  box-shadow: 0 40px 120px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter: blur(16px);
+  padding-top: 5%;
+
+  text-align:center;
+
+  transform: perspective(1200px)
+             rotateX(calc(var(--tiltX) * 1deg))
+             rotateY(calc(var(--tiltY) * 1deg));
+  transition: transform .15s ease;
+}
+
+.brand-stack{
+  display:flex; flex-direction:column; align-items:center; gap: 5%;
+}
+.logo-lg{
+  display:block; width: 10%; height: auto;
+  border-radius: 18px; box-shadow: 0 14px 40px rgba(0,0,0,.28);
+}
+.badge{
+  display:inline-block; padding:6px 12px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.12);
+  color:var(--muted); background: rgba(255,255,255,.04);
+  font-size: clamp(12px, 1.5vw, 14px);
+}
+
+.title {
+  margin-top: 5%;
+  margin-bottom: 7%;
+  font-size: clamp(36px, 8vw, 84px);
+  line-height: 1.1;
+  letter-spacing: 0.5px;
+  text-align: center;
+
+  /* גרדיאנט אנימטיבי */
+  background: linear-gradient(
+    270deg,
+    var(--accent1),
+    var(--accent2),
+    #ff77e9,
+    #38bdf8,
+    var(--accent1)
+  );
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  /* Glow חיצוני */
+  text-shadow: 0 0 18px rgba(96,165,250,0.4), 0 0 42px rgba(167,139,250,0.4);
+
+  /* אנימציות */
+  animation: 
+    gradientFlow 8s ease infinite,
+    pulseGlow 3s ease-in-out infinite,
+    fadeInUp 1s ease forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* אנימציה של גרדיאנט מתחלף */
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* נשימה של glow */
+@keyframes pulseGlow {
+  0%, 100% { text-shadow: 0 0 14px rgba(96,165,250,0.4), 0 0 30px rgba(167,139,250,0.3); }
+  50% { text-shadow: 0 0 30px rgba(96,165,250,0.8), 0 0 60px rgba(167,139,250,0.6); }
+}
+
+/* הופעה חלקה */
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* כפתורים וריווח עקבי */
+.cta{ display:flex; justify-content:center; gap: 4%; flex-wrap:wrap;margin-top: 10%;} 
+.btn{
+  appearance:none; cursor:pointer; user-select:none;
+  padding: 1.7% 2%; border-radius: 14px; border:1px solid var(--stroke);
+  background:#0f1626; color:var(--text); font-weight:800; letter-spacing:.2px;
+  transition: transform .12s ease, box-shadow .18s ease, border-color .18s ease;
+  position:relative; overflow:hidden;font-size: 150%;
+}
+.btn:hover{ 
+  transform: translateY(-9px); 
+  box-shadow: 0 24px 80px rgba(0,0,0,.38); 
+  transition: transform .52s cubic-bezier(.4,0,.2,1), box-shadow .32s cubic-bezier(.4,0,.2,1), border-color .18s ease;
+}
+.btn:active{ 
+  transform: translateY(0) scale(.99); 
+  transition: transform .22s cubic-bezier(.4,0,.2,1);
+}
+.btn.primary{
+  text-decoration: none;
+  border:none; color:#0a0f18;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+}
+.btn.primary::after{
+  text-decoration: none;
+  content:""; position:absolute; inset:0;
+  background: radial-gradient(220px 120px at calc(var(--mx)*100%) calc(var(--my)*100%), rgba(255,255,255,.22), transparent 60%);
+  mix-blend-mode: overlay; pointer-events:none;
+}
+.btn.ghost{ background: transparent; border-color: rgba(255,255,255,.16) ; text-decoration: none;}
+
+
+
+/* פוטר */
+.footer{
+  position:absolute; left:0; right:0; bottom:0; z-index:2;
+  height: 44px; display:flex; align-items:center;
+  color:#93a0b4; font-size:.9rem;
+  background: linear-gradient(0deg, rgba(12,18,32,.55), rgba(12,18,32,0));
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+
+/* נגישות – פחות תנועה */
+@media (prefers-reduced-motion: reduce){
+  .panel{ transform:none !important }
+  .layer.blobs{ filter: blur(50px) }
+}
+

@@ -1,0 +1,53 @@
+/* ===== הטופס של רישום – דינמי ורספונסיבי ===== */
+.register-form{
+  display: grid;
+  gap: clamp(14px, 2.6vmin, 22px);
+  max-width: 30%;              /* אותו רוחב כמו בלוגין במסכים צרים/בינוניים */
+  margin: 0 auto;
+  text-align: start;
+  direction: ltr;
+  padding-block-end: clamp(12px, 2vh, 24px);
+}
+
+/* במסכים רחבים – שני טורים רק לשדות, בלי לשנות את גודל הכרטיס */
+@media (min-width: 1100px){
+  .register-form{
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(16px, 3vmin, 28px);
+    max-width: 60%;            /* קצת יותר רחב בפנים (הכרטיס עצמו לא משתנה) */
+  }
+
+  /* 1: שם, 2: אימייל, 3: סיסמה, 4: אישור סיסמה */
+  .register-form .field:nth-child(1){ grid-column: 1; }
+  .register-form .field:nth-child(2){ grid-column: 2; }
+  .register-form .field:nth-child(3){ grid-column: 1; }
+  .register-form .field:nth-child(4){ grid-column: 2; }
+
+  /* אזורים שצריכים להתפרס על פני שני הטורים */
+  .register-form .row-help,
+  .register-form .error,
+  .register-form .ok,
+  .register-form .cta{ grid-column: 1 / -1; }
+}
+
+/* הודעת הצלחה – נשאר כמו שהיה (רק פה לרפרנס) */
+.ok{
+  color: #86efac;
+  background: rgba(134, 239, 172, .08);
+  border: 1px solid rgba(134, 239, 172, .25);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-weight: 700;
+}
+
+/* התאמות קטנות לשורת העזרה וה־CTA כשיש מעט גובה */
+.register-form .row-help{
+  margin-top: clamp(6px, 2vh, 20px);
+}
+.register-form .cta{
+  display: flex;
+  gap: clamp(10px, 2vmin, 16px);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 4%;
+}

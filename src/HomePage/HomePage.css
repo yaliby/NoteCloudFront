@@ -1,0 +1,96 @@
+/* =========================
+   ⚙️ התאמות מהירות (ללא px)
+   --openInset:  כמה לחתוך מכל צד בתחילת פתיחת הפאנל (ריבוע קטן יותר = מספר גדול יותר)
+   --panelRadius: רדיוס פינות הפאנל
+   --homeContainerW/PX: דריסת רוחב/ריפוד של הקונטיינר רק בעמוד הבית
+   ========================= */
+:root{
+  --openInset: 45%;
+  --panelRadius: 1.6rem;
+
+}
+
+/* ===== Welcome במרכז – כניסה/יציאה (ללא px) ===== */
+.intro-name{
+  position: fixed;
+  z-index: 20;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: 900;
+  font-size: clamp(2.25rem, 8vmin, 6rem);
+  letter-spacing: .06em;
+  color: #fff;
+  text-shadow: 0 0 2.4em rgba(0,0,0,.45), 0 0 2.2em rgba(167,139,250,.35);
+  pointer-events: none;
+  will-change: transform, opacity;
+  /* ⇣ כניסה: מלמטה אל המרכז */
+  animation: introIn .45s ease-out both;
+}
+.intro-name.out{
+  /* ⇣ יציאה: מיושר למטה ונמוג */
+  animation: introOut .42s ease-in both;
+}
+
+@keyframes introIn{
+  from{ opacity: 0; transform: translate(-50%, calc(-50% + 8vh)) }
+  to  { opacity: 1; transform: translate(-50%, -50%) }
+}
+@keyframes introOut{
+  from{ opacity: 1; transform: translate(-50%, -50%) }
+  to  { opacity: 0; transform: translate(-50%, calc(-50% + 6vh)) }
+}
+
+/* ===== הפאנל: ריבוע קטן במרכז → פתיחה מלאה (clip-path באחוזים) ===== */
+.home-panel{
+  overflow: hidden;
+  opacity: 0;
+  will-change: clip-path, opacity;
+  clip-path: inset(var(--openInset) var(--openInset) var(--openInset) var(--openInset) round var(--panelRadius));
+}
+.home-panel.open{
+  animation: panelSquareOpen .75s cubic-bezier(.2,.8,.2,1) forwards;
+}
+@keyframes panelSquareOpen{
+  0%  { opacity: 0; clip-path: inset(var(--openInset) var(--openInset) var(--openInset) var(--openInset) round var(--panelRadius)); }
+  100%{ opacity: 1; clip-path: inset(0% 0% 0% 0% round var(--panelRadius)); }
+}
+
+/* ===== כותרת הפאנל – שם עולה בפייד־אין קצר ===== */
+.panel-header{
+  display: flex;
+  align-items: center;
+  gap: clamp(.5rem, 1.5vmin, .875rem);
+  padding: clamp(.625rem, 2vmin, 1rem) clamp(.75rem, 2.4vmin, 1.25rem);
+}
+.panel-user-name{
+  font-weight: 800;
+  color: var(--text);
+  font-size: clamp(1rem, 2.2vmin, 1.25rem);
+  letter-spacing: .02em;
+
+  opacity: 0;
+  transform: translateY(1rem);                 /* מתחיל מעט למטה */
+  transition: transform .36s ease, opacity .36s ease;
+}
+.panel-user-name.show{
+  opacity: 1;
+  transform: translateY(0);                    /* "עולה" למקום */
+}
+
+/* ===== גוף הפאנל ===== */
+.panel-body{
+  padding: clamp(.875rem, 2.6vmin, 1.375rem);
+}
+
+/* ===== דריסת הקונטיינר רק בעמוד הבית (בלי !important) ===== */
+.stage > .container{
+  width: 90vw;
+}
+
+/* נגישות: הפחתת תנועה */
+@media (prefers-reduced-motion: reduce){
+  .intro-name, .intro-name.out{ animation: none }
+  .home-panel{ opacity: 1; clip-path: inset(0 0 0 0 round var(--panelRadius)) }
+  .home-panel.open{ animation: none }
+  .panel-user-name{ opacity: 1; transform: none; transition: none }
+}
